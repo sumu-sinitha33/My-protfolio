@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRISPR Lab - Sumaiy Sinthia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .game-bg { background: linear-gradient(135deg, #0f172a, #1e2937); }
+    </style>
+</head>
+<body class="game-bg text-white min-h-screen">
+
+    <div class="max-w-2xl mx-auto py-12 px-6">
+        <h1 class="text-5xl font-bold text-center mb-2 heading-font">🧬 CRISPR Lab</h1>
+        <p class="text-emerald-400 text-center mb-10">by Sumaiy Sulatan Sinthia</p>
+
+        <div class="bg-zinc-900 rounded-3xl p-10">
+            <div class="text-center mb-8">
+                <div id="score" class="text-3xl font-bold text-emerald-400">Score: 0</div>
+                <div id="level" class="text-zinc-400 mt-2">Level 1</div>
+            </div>
+
+            <div id="question" class="text-6xl font-mono text-center py-12 bg-black/50 rounded-2xl mb-10 min-h-[120px]"></div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="answer(true)" class="bg-emerald-600 hover:bg-emerald-500 py-6 rounded-2xl text-xl font-semibold">Correct Pair</button>
+                <button onclick="answer(false)" class="bg-rose-600 hover:bg-rose-500 py-6 rounded-2xl text-xl font-semibold">Wrong Pair</button>
+            </div>
+
+            <p id="feedback" class="mt-8 text-center text-lg min-h-[60px]"></p>
+        </div>
+
+        <button onclick="newQuestion()" class="mt-8 w-full bg-white text-black py-4 rounded-2xl font-semibold">Next DNA Sequence</button>
+    </div>
+
+<script>
+let score = 0;
+let currentCorrect = true;
+
+const dnaPairs = [
+    {seq: "A pairs with T", correct: true},
+    {seq: "G pairs with C", correct: true},
+    {seq: "T pairs with A", correct: true},
+    {seq: "C pairs with G", correct: true},
+    {seq: "A pairs with G", correct: false},
+    {seq: "T pairs with C", correct: false},
+];
+
+function newQuestion() {
+    const random = dnaPairs[Math.floor(Math.random() * dnaPairs.length)];
+    document.getElementById("question").textContent = random.seq;
+    currentCorrect = random.correct;
+    document.getElementById("feedback").innerHTML = "";
+}
+
+function answer(isCorrect) {
+    if (isCorrect === currentCorrect) {
+        score += 10;
+        document.getElementById("feedback").innerHTML = `<span class="text-emerald-400">✅ Excellent! You edited it correctly!</span>`;
+    } else {
+        document.getElementById("feedback").innerHTML = `<span class="text-rose-400">❌ Mutation occurred! Try again.</span>`;
+    }
+    document.getElementById("score").textContent = `Score: ${score}`;
+}
+
+window.onload = newQuestion;
+</script>
+
+</body>
+</html>
